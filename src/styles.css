@@ -8,20 +8,21 @@
   --accent: #b7a0ff;
   --java: #ffab5c;
   --node: #62d6a0;
+  --grid: color-mix(in srgb, var(--border) 35%, transparent);
   --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #e9edf4;
-  --panel: #fff;
-  --border: #c6cede;
-  --text: #172036;
-  --muted: #4a5571;
-  --accent: #5b36c9;
-  --java: #8f4700;
-  --node: #0a6b46;
+  --bg: #cfd5df;
+  --panel: #e8ebf1;
+  --border: #6b7690;
+  --text: #121826;
+  --muted: #3a4358;
+  --accent: #46249f;
+  --java: #7a3b00;
+  --node: #05553a;
+  --grid: color-mix(in srgb, var(--border) 16%, transparent);
 }
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
@@ -42,11 +43,12 @@ h3 { font-size: 1.1rem; }
 .bar, main, footer { max-width: 70rem; margin: 0 auto; padding: 1rem; }
 .bar, .bar nav, .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
 .bar { justify-content: space-between; }
-body { background-image: linear-gradient(color-mix(in srgb, var(--border) 35%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--border) 35%, transparent) 1px, transparent 1px); background-size: 2rem 2rem; }
+body { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 2rem 2rem; }
 h1 { background: linear-gradient(90deg, var(--java), var(--accent), var(--node)); background-clip: text; color: transparent; width: fit-content; max-width: 100%; }
 .map li, .service { transition: border-color 0.2s, box-shadow 0.2s; }
 .map li.on { box-shadow: 0 0 1.5rem color-mix(in srgb, var(--accent) 35%, transparent); }
 .service.on { box-shadow: 0 0 1.5rem color-mix(in srgb, var(--area) 30%, transparent); }
+:root[data-theme="light"] .panel { box-shadow: 0 2px 8px color-mix(in srgb, var(--text) 14%, transparent); }
 section { margin-bottom: 2.5rem; scroll-margin-top: 1rem; }
 .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
 .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; }
