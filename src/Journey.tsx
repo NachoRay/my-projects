@@ -31,6 +31,7 @@ export function Journey({ lang }: { lang: Lang }) {
         {demo.steps.map((s, i) => (
           <li key={s.tech} className={i <= current ? 'done' : ''}>
             <button aria-current={i === current ? 'step' : undefined} onClick={() => { setCurrent(i); setPlaying(false); }}>
+              <span className="num" aria-hidden="true">{i + 1}</span>
               <strong>{s.name[lang]}</strong>
               <span className="tags">{s.tech}</span>
             </button>
@@ -39,6 +40,7 @@ export function Journey({ lang }: { lang: Lang }) {
       </ol>
       <div className="step" aria-live="polite">
         <div>
+          <p className="where">{step.name[lang]} · {step.tech}</p>
           <h3>{current + 1}/{demo.steps.length} · {step.title[lang]}</h3>
           <p>{step.detail[lang]}</p>
         </div>
