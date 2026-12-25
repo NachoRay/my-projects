@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { areas, jobs, profile, projects, stack, ui, type AreaId, type Lang } from './data';
+import { areas, jobs, profile, projects, ui, type AreaId, type Lang } from './data';
+import { Journey } from './Journey';
 
 const pending = (value: string) => value.startsWith('[');
 const areaName = (id: AreaId) => areas.find((a) => a.id === id)?.name;
@@ -19,8 +20,6 @@ export function App() {
   const [filter, setFilter] = useState<string | null>(null);
 
   const job = jobs.find((j) => j.id === jobId);
-  // What lights up: the open area or, if none, the areas of the selected job.
-  const lit: AreaId[] = area ? [area] : (job?.areas ?? []);
   const shown = projects.filter((p) => !filter || p.tech.includes(filter));
   const techs = [...new Set(projects.flatMap((p) => p.tech))];
 
@@ -55,17 +54,7 @@ export function App() {
         <section className="panel" aria-labelledby="titulo">
           <h1 id="titulo">{profile.name}</h1>
           <p>{profile.summary[lang]}</p>
-          <ol className="map" aria-label={ui.map[lang]}>
-            {stack.map((node) => {
-              const active = node.areas.filter((a) => lit.includes(a));
-              return (
-                <li key={node.label.es} className={active.length ? 'on' : ''}>
-                  <strong>{node.label[lang]}</strong>
-                  {active.map((a) => <span key={a} className={`chip ${a}`}>{areaName(a)}</span>)}
-                </li>
-              );
-            })}
-          </ol>
+          <Journey lang={lang} />
         </section>
 
         <section id="capacidades">
@@ -73,7 +62,7 @@ export function App() {
           <p className="muted">{ui.areasHint[lang]}</p>
           <div className="grid">
             {areas.map((a) => (
-              <article key={a.id} className={`panel service ${a.id} ${lit.includes(a.id) ? 'on' : ''}`}>
+              <article key={a.id} className={`panel service ${a.id} ${area === a.id ? 'on' : ''}`}>
                 <h3>
                   <button aria-expanded={area === a.id} aria-controls={`detalle-${a.id}`} onClick={() => setArea(area === a.id ? null : a.id)}>
                     {a.name}
@@ -94,7 +83,7 @@ export function App() {
           <div className="panel">
             <div className="timeline">
               {jobs.map((j) => (
-                <button key={j.id} aria-pressed={j.id === jobId} onClick={() => { setJobId(j.id); setArea(null); }}>
+                <button key={j.id} aria-pressed={j.id === jobId} onClick={() => setJobId(j.id)}>
                   <span className="muted">{j.period[lang]}</span>
                   <strong>{j.role[lang]}</strong>
                 </button>

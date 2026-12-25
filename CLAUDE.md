@@ -22,7 +22,8 @@ Despliegue previsto en Netlify (`netlify.toml`).
 - `src/data.ts`: todo el contenido, en español e inglés (`/?lang=en`). Los textos nuevos van en los dos idiomas.
 - `src/App.tsx` y `src/styles.css`: interfaz.
 - `index.html`: título y descripción, hay que cambiarlos a mano.
-- Un área nueva necesita su id en `AreaId`, su color en `src/styles.css` y entrar en `stack`.
+- Un área nueva necesita su id en `AreaId`, su color en `src/styles.css` y añadirse a `areas`.
+- El recorrido de la cabecera (`demo` en `src/data.ts`, `src/Journey.tsx`) es un **proyecto ficticio**: sustituirlo por uno real antes de publicar.
 
 ## Estado
 
