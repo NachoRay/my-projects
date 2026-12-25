@@ -36,6 +36,7 @@ El contenido es todavía de relleno. Las tareas pendientes están en `PENDIENTE.
 - Ramas: `main` siempre publicable; cada cambio en una rama corta `type/description`.
 - Sin pull requests de momento: tras pasar `npm test` y `npm run build`, `git merge --no-ff` a `main` y borrar la rama.
 - Se mantiene la línea `Co-Authored-By` en los commits de Claude.
+- Mantener GitHub al día: subir `main` tras cada cambio integrado, sin preguntar, salvo que el usuario indique lo contrario.
 
 ## Git
 
