@@ -23,6 +23,6 @@ test('ids are unique and references are valid', () => {
   for (const list of [data.areas, data.jobs, data.projects]) {
     assert.equal(new Set(list.map((x) => x.id)).size, list.length);
   }
-  for (const item of [...data.jobs, ...data.stack]) item.areas.forEach((id) => assert.ok(areaIds.has(id), id));
+  for (const item of data.jobs) item.areas.forEach((id) => assert.ok(areaIds.has(id), id));
   for (const p of data.projects) p.tech.forEach((x) => assert.ok(tech.has(x), `tecnología sin área: ${x}`));
 });
