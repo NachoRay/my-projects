@@ -58,7 +58,7 @@ section { margin-bottom: 2.5rem; scroll-margin-top: 1rem; }
 .play { border-color: var(--accent); font-weight: 700; }
 .steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; padding: 0; margin: 1rem 0; list-style: none; }
 .steps li { position: relative; display: grid; }
-.steps li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 0.5rem; height: 2px; background: var(--border); }
+.steps li + li::before { content: ""; position: absolute; right: 100%; top: calc(50% - 2px); width: 0.5rem; height: 4px; background: var(--border); }
 .steps li.done::before { background: var(--accent); }
 .steps button { display: grid; place-content: center; min-height: 2.75rem; padding: 0; border-width: 2px; }
 .steps .done button { border-color: var(--accent); }
@@ -72,8 +72,8 @@ section { margin-bottom: 2.5rem; scroll-margin-top: 1rem; }
   .steps strong, .steps .tags { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (min-width: 48rem) {
-  .steps { gap: 1rem; }
-  .steps li + li::before { width: 1rem; }
+  .steps { gap: 1.75rem; }
+  .steps li + li::before { top: calc(50% - 1px); width: 1.75rem; height: 2px; }
   .steps button { min-height: 4.5rem; padding: 0.4rem; }
   .steps .tags { font-size: 0.75rem; }
   .num, .where { display: none; }
@@ -96,6 +96,18 @@ section { margin-bottom: 2.5rem; scroll-margin-top: 1rem; }
 .flow { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; font: 0.85rem var(--mono); }
 .flow li { padding: 0.25rem 0.6rem; border: 1px solid var(--border); border-radius: 4px; }
 .flow li + li::before { content: "→ "; color: var(--accent); }
+
+/* the line into the current step fills up; on wide screens a packet travels along it */
+@media (prefers-reduced-motion: no-preference) {
+  .steps li + li:has([aria-current])::before { background: linear-gradient(var(--accent), var(--accent)) left / 100% 100% no-repeat, var(--border); animation: fill 0.8s linear; }
+  .steps li + li:has([aria-current]) button { animation: arrive 0.3s 0.8s backwards; }
+  @media (min-width: 48rem) {
+    .steps li + li:has([aria-current])::after { content: ""; position: absolute; z-index: 1; top: calc(50% - 0.35rem); right: 100%; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0.6rem 0.15rem var(--accent); opacity: 0; animation: travel 0.8s linear; }
+  }
+}
+@keyframes fill { from { background-size: 0 100%, auto; } }
+@keyframes arrive { from { background: var(--panel); border-color: var(--border); box-shadow: none; } }
+@keyframes travel { from { right: calc(100% + 1.4rem); opacity: 1; } to { right: calc(100% - 0.35rem); opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
